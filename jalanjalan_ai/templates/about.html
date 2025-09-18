@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About • JalanJalan.AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    <style>
+      /* Page-local hero styling to match the provided design */
+      .about-hero { position:relative; min-height:58vh; display:flex; align-items:center; justify-content:center; padding:48px 16px; background: radial-gradient(1200px 600px at 80% 100%, rgba(255,107,53,0.18) 0%, rgba(255,107,53,0.06) 40%, rgba(255,107,53,0) 70%), radial-gradient(900px 500px at 0% 90%, rgba(255,183,152,0.35) 0%, rgba(255,183,152,0.12) 40%, rgba(255,183,152,0) 70%), #fff; }
+      .about-hero-inner { max-width:980px; text-align:center; }
+      .about-hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight:800; letter-spacing:-0.8px; }
+      .about-hero h2 { margin-top:10px; font-size: clamp(1.1rem, 2.2vw, 1.6rem); color:#333; font-weight:700; }
+      .about-hero p { margin:12px auto 0; max-width:820px; color:#777; font-size:1.02rem; }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="main-navbar">
+      <div class="logo">
+        <img src="{{ url_for('static', filename='assets/logo.png') }}" alt="Logo" />
+        <a href="{{ url_for('index') }}" class="no-underline">JalanJalan.AI</a>
+      </div>
+      <ul class="nav-links">
+        <li><a href="{{ url_for('about') }}" class="active">About</a></li>
+        <li><a href="{{ url_for('index') }}#how">How It works</a></li>
+        <li><a href="{{ url_for('contact') }}">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Hero -->
+    <header class="about-hero">
+      <div class="about-hero-inner">
+        <h1>Your ultimate AI‑powered travel companion</h1>
+        <h2>Smart, personalized itineraries designed to help you explore destinations efficiently and enjoyably.</h2>
+        <p>Whether you're a solo traveler, a couple, or a family, JalanJalan.AI ensures your journey is optimized with curated recommendations for attractions, restaurants, and hidden gems — making every trip unforgettable.</p>
+      </div>
+    </header>
+
+    <script>
+      // Navbar dropdown toggle
+      document.addEventListener('DOMContentLoaded', function(){
+        const userProfile = document.querySelector('.user-profile');
+        if (!userProfile) return;
+        const profileBtn = userProfile.querySelector('.profile-btn');
+        profileBtn.addEventListener('click', function(e){
+          e.stopPropagation();
+          userProfile.classList.toggle('open');
+        });
+        document.addEventListener('click', function(e){
+          if (!userProfile.contains(e.target)) userProfile.classList.remove('open');
+        });
+      });
+    </script>
+  </body>
+</html>
